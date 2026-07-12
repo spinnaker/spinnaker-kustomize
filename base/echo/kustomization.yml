@@ -4,7 +4,9 @@ resources:
 - deployment.yml
 - service.yml
 - serviceaccount.yml
-commonLabels:
-  app.kubernetes.io/name: echo
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: echo
 configMapGenerator:
 - name: echo
