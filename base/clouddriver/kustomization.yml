@@ -5,8 +5,10 @@ resources:
 - deployment.yml
 - service.yml
 - serviceaccount.yml
-commonLabels:
-  app.kubernetes.io/name: clouddriver
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: clouddriver
 configMapGenerator:
 - behavior: create
   name: clouddriver

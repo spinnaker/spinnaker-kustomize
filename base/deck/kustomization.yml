@@ -3,8 +3,10 @@ kind: Kustomization
 resources:
 - deployment.yml
 - service.yml
-commonLabels:
-  app.kubernetes.io/name: deck
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: deck
 configMapGenerator:
 - name: deck
 - name: deck-env

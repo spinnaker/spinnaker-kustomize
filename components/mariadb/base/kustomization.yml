@@ -4,8 +4,10 @@ resources:
 - configmap.yml
 - statefulset.yml
 - service.yml
-commonLabels:
-  app.kubernetes.io/name: mariadb
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: mariadb
 
 # TODO: figure out why init.sh gets \n's instead of block like config.sh - `init.sh: |`
 # configMapGenerator:
